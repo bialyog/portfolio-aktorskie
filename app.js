@@ -91,7 +91,6 @@ function initMainDemo() {
     drawWaveform(0);
   });
 
-  // Kliknięcie na falę przewija utwór
   canvas.addEventListener("click", (e) => {
     if (!audio.duration) return;
     const rect = canvas.getBoundingClientRect();
@@ -117,7 +116,7 @@ function drawWaveform(progress) {
     const y = (height - barHeight) / 2;
     const barProgress = idx / WAVE_BARS.length;
 
-    ctx.fillStyle = barProgress <= progress ? "#0284c7" : "#bae6fd";
+    ctx.fillStyle = barProgress <= progress ? "#059669" : "#86efac";
     ctx.beginPath();
     ctx.roundRect(x, y, barWidth, barHeight, 4);
     ctx.fill();
@@ -158,7 +157,7 @@ function renderSingingSamples() {
     card.innerHTML = `
       <div>
         <strong>${sample.title[currentLang]}</strong>
-        <div style="font-size: 0.85rem; color: #646b82;">${sample.duration}</div>
+        <div style="font-size: 0.85rem; color: #58607a;">${sample.duration}</div>
       </div>
       <button class="mini-play-btn" aria-label="Play">▶</button>
     `;
@@ -212,7 +211,7 @@ function renderSocials() {
       <span style="font-size: 1.8rem;">🎵</span>
       <div>
         <div>TikTok</div>
-        <div style="font-size: 0.85rem; color: #646b82;">${tiktokHandle}</div>
+        <div style="font-size: 0.85rem; color: #58607a;">${tiktokHandle}</div>
       </div>
     </a>
   `;
@@ -223,7 +222,7 @@ function renderSocials() {
         <span style="font-size: 1.8rem;">▶️</span>
         <div>
           <div>YouTube</div>
-          <div style="font-size: 0.85rem; color: #646b82;">Johnny VA</div>
+          <div style="font-size: 0.85rem; color: #58607a;">Johnny VA</div>
         </div>
       </a>
     `;
@@ -262,7 +261,7 @@ function renderFandubs() {
       <div>
         <span class="fandub-tag">${item.category}</span>
         <h3>${item.title[currentLang]}</h3>
-        <p style="font-size: 0.9rem; color: #646b82;">${item.role[currentLang]}</p>
+        <p style="font-size: 0.9rem; color: #58607a;">${item.role[currentLang]}</p>
       </div>
       <button class="btn-3d btn-sky watch-trigger">🎬 ${dict.watchBtn}</button>
     `;
@@ -315,9 +314,9 @@ function renderOfficialProjects() {
   if (!list || list.length === 0) {
     container.innerHTML = `
       <div class="official-empty">
-        <div style="font-size: 2rem; margin-bottom: 8px;">✨</div>
+        <div style="font-size: 2.2rem; margin-bottom: 8px;">🌟</div>
         <h3>${dict.officialEmptyTitle}</h3>
-        <p style="color: #646b82; max-width: 560px; margin: 8px auto 0;">${dict.officialEmptyDesc}</p>
+        <p style="color: #58607a; max-width: 560px; margin: 8px auto 0; font-weight: 600;">${dict.officialEmptyDesc}</p>
       </div>
     `;
     return;
@@ -330,7 +329,7 @@ function renderOfficialProjects() {
           <span class="fandub-tag">${proj.year}</span>
           <h3>${proj.title}</h3>
           <p style="font-weight: 700;">${proj.role[currentLang]}</p>
-          <p style="font-size: 0.88rem; color: #646b82;">${proj.studio}</p>
+          <p style="font-size: 0.88rem; color: #58607a;">${proj.studio}</p>
         </div>
       </div>
     `).join("")}

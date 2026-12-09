@@ -6,35 +6,64 @@
   <title>Johnny | Voice Acting & Dubbing Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Czcionki z pełną obsługą polskich znaków (latin-ext) i kreskówkowym charakterem -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Boczna pastelowa sceneria 3D Voxel (styl Mario-like / łąka sześcianowa) -->
-  <div class="voxel-world" aria-hidden="true">
-    <!-- Niebo i unoszące się pastelowe sześciany z glow -->
-    <div class="voxel-cube cube-sky-1"></div>
-    <div class="voxel-cube cube-sky-2"></div>
-    <div class="voxel-cube cube-cloud-1"></div>
-    <div class="voxel-cube cube-cloud-2"></div>
+  <!-- KRESKÓWKOWY ŚWIAT 3D VOXEL (NIEBO, CHMURKI, SZEŚCIANY I PASTELOWA ŁĄKA PO BOKACH) -->
+  <div class="voxel-scene" aria-hidden="true">
+    <!-- Niebo i pastelowe słońce z glow -->
+    <div class="pastel-sun"></div>
 
-    <!-- Lewa strona: pastelowa łąka i drzewko sześcianowe -->
-    <div class="voxel-island island-left">
+    <!-- Puchate pastelowe chmurki 3D -->
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+
+    <!-- Lewitujące sześciany 3D z glow (styl Mario / Captain Toad) -->
+    <div class="floating-block block-left-top">♪</div>
+    <div class="floating-block block-right-top">★</div>
+    <div class="floating-block block-left-mid"></div>
+    <div class="floating-block block-right-mid">🎙️</div>
+
+    <!-- LEWA WYSPA: Sześcianowa łąka, drzewko i pagórek -->
+    <div class="terrain-group terrain-left">
       <div class="voxel-tree">
-        <div class="tree-leaves"></div>
-        <div class="tree-trunk"></div>
+        <div class="tree-crown-top"></div>
+        <div class="tree-crown-main"></div>
+        <div class="tree-stem"></div>
       </div>
-      <div class="grass-top"></div>
-      <div class="dirt-base"></div>
+      <div class="voxel-flower">✿</div>
+      <div class="terrain-stack">
+        <div class="block-grass"></div>
+        <div class="block-dirt"></div>
+        <div class="block-dirt-deep"></div>
+      </div>
+      <div class="terrain-stack stack-step">
+        <div class="block-grass"></div>
+        <div class="block-dirt"></div>
+      </div>
     </div>
 
-    <!-- Prawa strona: pagórek sześcianowy i blok z lekkim glow -->
-    <div class="voxel-island island-right">
-      <div class="voxel-glow-block">♪</div>
-      <div class="grass-top"></div>
-      <div class="dirt-base"></div>
+    <!-- PRAWA WYSPA: Sześcianowe wzgórze, krzaczek i świecący blok -->
+    <div class="terrain-group terrain-right">
+      <div class="question-cube">?</div>
+      <div class="voxel-bush"></div>
+      <div class="terrain-stack stack-tall">
+        <div class="block-grass"></div>
+        <div class="block-dirt"></div>
+        <div class="block-dirt-deep"></div>
+      </div>
+      <div class="terrain-stack stack-step-right">
+        <div class="block-grass"></div>
+        <div class="block-dirt"></div>
+      </div>
     </div>
+
+    <!-- Dolny pas trawy na samym dole ekranu -->
+    <div class="ground-strip"></div>
   </div>
 
   <!-- Nawigacja -->
@@ -63,8 +92,9 @@
   <main class="container">
     <!-- Sekcja Hero & O mnie -->
     <section id="about" class="card hero-card">
+      <div class="card-sticker sticker-mic">🎧</div>
       <div class="badge-pill" data-i18n="heroBadge">Voice Actor • Dubbing • Wokal</div>
-      <h1 data-i18n="heroTitle">Cześć, tu Johnny.</h1>
+      <h1 data-i18n="heroTitle">Cześć, tu Johnny!</h1>
       <p class="hero-lead" data-i18n="heroSubtitle">
         Plastyczny głos, szeroka skala i pełne zaangażowanie w każdą rolę. Tworzę dubbing, podkładam głosy pod animacje, gry oraz partie wokalne.
       </p>
@@ -74,12 +104,12 @@
       </div>
 
       <div class="about-grid">
-        <div class="soft-subcard">
-          <h3 data-i18n="aboutTitle">O moim głosie</h3>
+        <div class="soft-subcard subcard-sky">
+          <h3 data-i18n="aboutTitle">🎭 O moim głosie</h3>
           <p data-i18n="aboutText1"></p>
         </div>
-        <div class="soft-subcard">
-          <h3>Warszawa & Remote</h3>
+        <div class="soft-subcard subcard-peach">
+          <h3>📍 Warszawa & Remote</h3>
           <p data-i18n="aboutText2"></p>
         </div>
       </div>
@@ -87,6 +117,7 @@
 
     <!-- Sekcja Główne Demo + Śpiew -->
     <section id="demo" class="card demo-card">
+      <div class="card-sticker sticker-note">🎵</div>
       <div class="section-header">
         <div>
           <h2 data-i18n="demoTitle">Główne Demo Głosowe</h2>
@@ -115,7 +146,7 @@
 
       <!-- Próbki śpiewu -->
       <div class="singing-section">
-        <h3 data-i18n="singingTitle">Próbki wokalne (Śpiew)</h3>
+        <h3 data-i18n="singingTitle">🎤 Próbki wokalne (Śpiew)</h3>
         <div id="singingList" class="singing-grid"></div>
       </div>
     </section>
@@ -128,6 +159,7 @@
 
     <!-- Sekcja Wybrane scenki fandubbowe -->
     <section id="fandubs" class="card fandubs-card">
+      <div class="card-sticker sticker-clapper">🎬</div>
       <div class="section-header">
         <div>
           <h2 data-i18n="fandubsTitle">Wybrane scenki fandubbowe</h2>
@@ -179,6 +211,7 @@
 
     <!-- Sekcja Kontakt -->
     <section id="contact" class="card contact-card">
+      <div class="card-sticker sticker-mail">💌</div>
       <h2 data-i18n="contactTitle">Skontaktuj się</h2>
       <p data-i18n="contactDesc"></p>
 
