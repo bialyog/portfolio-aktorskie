@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Johnny | Voice Acting & Dubbing Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Boczna pastelowa sceneria 3D Voxel (styl Mario-like / łąka sześcianowa) -->
+  <div class="voxel-world" aria-hidden="true">
+    <!-- Niebo i unoszące się pastelowe sześciany z glow -->
+    <div class="voxel-cube cube-sky-1"></div>
+    <div class="voxel-cube cube-sky-2"></div>
+    <div class="voxel-cube cube-cloud-1"></div>
+    <div class="voxel-cube cube-cloud-2"></div>
+
+    <!-- Lewa strona: pastelowa łąka i drzewko sześcianowe -->
+    <div class="voxel-island island-left">
+      <div class="voxel-tree">
+        <div class="tree-leaves"></div>
+        <div class="tree-trunk"></div>
+      </div>
+      <div class="grass-top"></div>
+      <div class="dirt-base"></div>
+    </div>
+
+    <!-- Prawa strona: pagórek sześcianowy i blok z lekkim glow -->
+    <div class="voxel-island island-right">
+      <div class="voxel-glow-block">♪</div>
+      <div class="grass-top"></div>
+      <div class="dirt-base"></div>
+    </div>
+  </div>
+
+  <!-- Nawigacja -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo">
+        <span class="logo-cube">🎙️</span>
+        <span>Johnny<span class="logo-dot">.va</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#about" data-i18n="navAbout">O mnie</a>
+        <a href="#demo" data-i18n="navDemo">Demo</a>
+        <a href="#fandubs" data-i18n="navFandubs">Fandub</a>
+        <a href="#gear" data-i18n="navGear">Studio</a>
+        <a href="#contact" data-i18n="navContact">Kontakt</a>
+      </nav>
+
+      <button id="langToggle" class="lang-btn" aria-label="Switch language">
+        <span class="lang-flag">🇬🇧</span>
+        <span id="langLabel">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Sekcja Hero & O mnie -->
+    <section id="about" class="card hero-card">
+      <div class="badge-pill" data-i18n="heroBadge">Voice Actor • Dubbing • Wokal</div>
+      <h1 data-i18n="heroTitle">Cześć, tu Johnny.</h1>
+      <p class="hero-lead" data-i18n="heroSubtitle">
+        Plastyczny głos, szeroka skala i pełne zaangażowanie w każdą rolę. Tworzę dubbing, podkładam głosy pod animacje, gry oraz partie wokalne.
+      </p>
+      <div class="availability-box">
+        <span class="pulse-dot"></span>
+        <span data-i18n="heroAvailability">Otwarty na współpracę z reżyserami i studiami - również projekty non-profit / pro bono.</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="soft-subcard">
+          <h3 data-i18n="aboutTitle">O moim głosie</h3>
+          <p data-i18n="aboutText1"></p>
+        </div>
+        <div class="soft-subcard">
+          <h3>Warszawa & Remote</h3>
+          <p data-i18n="aboutText2"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sekcja Główne Demo + Śpiew -->
+    <section id="demo" class="card demo-card">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="demoTitle">Główne Demo Głosowe</h2>
+          <p data-i18n="demoDesc"></p>
+        </div>
+        <a id="downloadDemoBtn" href="#" download class="btn-3d btn-mint">
+          <span>⬇</span> <span data-i18n="downloadBtn">Pobierz MP3</span>
+        </a>
+      </div>
+
+      <!-- Odtwarzacz z wizualizacją fali -->
+      <div class="waveform-player">
+        <button id="mainPlayBtn" class="play-circle-btn" aria-label="Play/Pause">▶</button>
+        <div class="wave-wrapper">
+          <canvas id="waveformCanvas" width="700" height="72"></canvas>
+          <div class="time-row">
+            <span id="currentTime">0:00</span>
+            <span id="totalDuration">0:00</span>
+          </div>
+        </div>
+        <audio id="mainAudio" preload="metadata"></audio>
+      </div>
+
+      <!-- Znaczniki czasu (Rozdziały) -->
+      <div id="chaptersContainer" class="chapters-list"></div>
+
+      <!-- Próbki śpiewu -->
+      <div class="singing-section">
+        <h3 data-i18n="singingTitle">Próbki wokalne (Śpiew)</h3>
+        <div id="singingList" class="singing-grid"></div>
+      </div>
+    </section>
+
+    <!-- Sekcja Social Media -->
+    <section class="card socials-card">
+      <h2 data-i18n="socialsTitle">Znajdź mnie w sieci</h2>
+      <div id="socialsGrid" class="socials-grid"></div>
+    </section>
+
+    <!-- Sekcja Wybrane scenki fandubbowe -->
+    <section id="fandubs" class="card fandubs-card">
+      <div class="section-header">
+        <div>
+          <h2 data-i18n="fandubsTitle">Wybrane scenki fandubbowe</h2>
+          <p data-i18n="fandubsSub"></p>
+        </div>
+        <div class="filter-pills" id="fandubFilters">
+          <button class="pill active" data-filter="all" data-i18n="filterAll">Wszystkie</button>
+          <button class="pill" data-filter="drama" data-i18n="filterDrama">Dramat</button>
+          <button class="pill" data-filter="comedy" data-i18n="filterComedy">Komedia</button>
+          <button class="pill" data-filter="singing" data-i18n="filterSinging">Śpiew</button>
+        </div>
+      </div>
+
+      <div id="fandubsGrid" class="fandubs-grid"></div>
+    </section>
+
+    <!-- Sekcja Oficjalne Projekty (Obszar roboczy) -->
+    <section id="official" class="card official-card">
+      <h2 data-i18n="officialTitle">Oficjalne projekty</h2>
+      <div id="officialContainer"></div>
+    </section>
+
+    <!-- Sekcja Zaplecze sprzętowe -->
+    <section id="gear" class="card gear-card">
+      <h2 data-i18n="gearTitle">Zaplecze sprzętowe i warunki</h2>
+      <div class="gear-grid">
+        <div class="gear-item">
+          <span class="gear-icon">🎙️</span>
+          <span data-i18n="gearMic"></span>
+        </div>
+        <div class="gear-item">
+          <span class="gear-icon">🎛️</span>
+          <span data-i18n="gearInterface"></span>
+        </div>
+        <div class="gear-item">
+          <span class="gear-icon">🎧</span>
+          <span data-i18n="gearHeadphones"></span>
+        </div>
+        <div class="gear-item">
+          <span class="gear-icon">🔇</span>
+          <span data-i18n="gearRoom"></span>
+        </div>
+        <div class="gear-item gear-wide">
+          <span class="gear-icon">📍</span>
+          <span data-i18n="gearLocation"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sekcja Kontakt -->
+    <section id="contact" class="card contact-card">
+      <h2 data-i18n="contactTitle">Skontaktuj się</h2>
+      <p data-i18n="contactDesc"></p>
+
+      <div class="contact-actions">
+        <div class="email-pill">
+          <span id="emailText">lyricalredemption@gmail.com</span>
+          <button id="copyEmailBtn" class="btn-3d btn-peach" data-i18n="copyEmailBtn">Kopiuj e-mail</button>
+        </div>
+        <a id="contactTiktokBtn" href="#" target="_blank" rel="noopener" class="btn-3d btn-sky">
+          TikTok (@johnny.va6)
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="yearNow"></span> Johnny Voice Acting • Built for Dubbing & Audio</p>
+  </footer>
+
+  <!-- Modal do odtwarzania wideo (MP4 oraz YouTube) -->
+  <div id="videoModal" class="modal-backdrop" hidden>
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="modalTitle">Scenka</h3>
+        <button id="closeModalBtn" class="close-modal-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="modalMediaContainer" class="modal-media"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
